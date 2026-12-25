@@ -1,20 +1,28 @@
 # E-Commerce Data Engineering Pipeline
 
-ETL pipeline that cleans 5,000+ synthetic e-commerce records and loads them into SQL tables.
+An ETL pipeline that cleans, transforms and loads 5,000+ synthetic e-commerce records into SQL tables.
 
-**Tech:** Python, Pandas, SQL (SQLite), ETL
+## Technologies
+Python, Pandas, SQL (SQLite), ETL
 
 ## Features
-- Removes duplicates, standardises city names, fills missing prices
-- Rejects invalid rows with a reason (`output/rejected_rows.csv`)
-- Loads `customers`, `products` and `orders` tables with constraints
-- 13 SQL queries, including data-quality checks
-- Reconciles extracted and loaded row counts
+- Removes duplicate records
+- Standardises city names and fills missing prices
+- Rejects invalid rows and records the reason
+- Loads `customers`, `products` and `orders` tables
+- 13 SQL queries for analysis and data-quality checks
+- Confirms that row counts reconcile after loading
 
-## Run
+## How to Run
 ```bash
 pip install -r requirements.txt
 python generate_data.py
 python etl.py
 python run_queries.py
 ```
+
+## Result
+- Raw records: 5,600
+- Duplicates removed: 100
+- Invalid rows rejected: 140
+- Records loaded: 5,360
